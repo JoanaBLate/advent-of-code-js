@@ -150,3 +150,19 @@ Completed.
 **Day 23 PART 2** SOLVED IN JUST **5ms**
 
 **Day 24 PART 2** SOLVED IN JUST **2ms**
+
+
+## Advent of Code 2025
+
+Completed.
+
+
+## Advent of Code 2026
+
+**Day 04 PART 2** SOLVED IN JUST **24ms**
+
+**Day 06 PART 2** SOLVED IN JUST **6ms**
+
+**Day 07 PART 2** SOLVED IN JUST **16ms**
+
+
