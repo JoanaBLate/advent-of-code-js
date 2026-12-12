@@ -165,4 +165,6 @@ Completed.
 
 **Day 07 PART 2** SOLVED IN JUST **16ms**
 
+**Day 08 PART 2** SOLVED IN JUST **4ms** NO MATH FORMULAS!
+
 
