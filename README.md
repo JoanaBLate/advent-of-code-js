@@ -21,7 +21,7 @@ Completed.
 
 Completed.
 
-**Day 11 PART 2** SOLVED IN JUST **12s** (just brute force)
+**Day 11 PART 2** SOLVED IN JUST **0.80s** (just brute force)
 
 **Day 19 PART 2** SOLVED IN JUST **0.80s - NO math formula**
 
@@ -158,6 +158,8 @@ Completed.
 
 
 ## Advent of Code 2026
+
+Completed.
 
 **Day 04 PART 2** SOLVED IN JUST **24ms**
 
