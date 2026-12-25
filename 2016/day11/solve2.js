@@ -1,6 +1,6 @@
 "use strict"
 
-// solving the puzzle takes (my computer) 12s 
+// solving the puzzle takes (my computer) 80ms 
 
 // STATE = [ elevator, generatorA, microchipA, generatorB, microchipB... ]
 //
@@ -40,6 +40,8 @@ function main() {
     }
     
     LENGTH = initialState.length
+
+    sortState(initialState)
     
     while (tempState.length < LENGTH) { tempState.push(0) }
     
@@ -135,6 +137,37 @@ function stateIsForbidden(state, currentFloor, nextFloor) {
     return false
 }
 
+// sort pairs by generator floor, then by microchip floor
+// really avoids a lot of work!
+function sortState(state) {
+
+    for (let index = 3; index < LENGTH; index += 2) {
+
+        const generator = state[index]
+        const microchip = state[index + 1]
+
+        let position = index
+
+        while (position > 1) {
+
+            const previousGenerator = state[position - 2]
+            const previousMicrochip = state[position - 1]
+
+            if (previousGenerator < generator) { break }
+
+            if (previousGenerator == generator && previousMicrochip <= microchip) { break }
+
+            state[position] = previousGenerator
+            state[position + 1] = previousMicrochip
+
+            position -= 2
+        }
+
+        state[position] = generator
+        state[position + 1] = microchip
+    }
+}
+
 // search /////////////////////////////////////////////////////////////////////
 
 function search() {
@@ -195,7 +228,9 @@ function shiftElevator(state, elevatorMove, indexA, indexB) {
     
     if (indexB != -1) { tempState[indexB] = nextFloor }
     
-    if (stateIsForbidden(tempState, currentFloor, nextFloor)) { return }  
+    if (stateIsForbidden(tempState, currentFloor, nextFloor)) { return } 
+    
+    sortState(tempState) 
     
     const tempStateAsNumber = arrayToNumber(tempState)
     
