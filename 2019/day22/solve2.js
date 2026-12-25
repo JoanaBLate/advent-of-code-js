@@ -248,8 +248,8 @@ function shuffle(instructions) {
         }
 
         else if (inst.kind == "reverse") {
-        
-            pos -= BigInt(LENGTH - 1)
+                    
+			pos = BigInt(LENGTH - 1) - pos
         } 
         
         else { // inst.kind == "cut"
