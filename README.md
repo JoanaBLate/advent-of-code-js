@@ -130,6 +130,8 @@ Completed.
 
 **Day 23 PART 2** SOLVED IN JUST **0.41s - NO recursion**
 
+**Day 24 PART 2** SOLVED IN JUST **0.03s - NO Gaussian Elimination, No Cramer's Rule**
+
 **Day 25 PART 1** SOLVED IN JUST **0.77s**
 
 
