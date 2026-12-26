@@ -2,6 +2,8 @@
 
 // solving the puzzle takes (my computer) 0.031s
 
+// *** this program expects that both X and Y velocities are nonzero ***
+
 const input = Deno.readTextFileSync("input.txt").trim()
 
 const DATA = [ ]
@@ -48,11 +50,23 @@ function processInput() {
 
 function createDataObject(xPosition, xSpeed, yPosition, ySpeed) {
 
-    const xTimeFromZero = xPosition / xSpeed // time for going from zero X to current X
+    // time for going from X=0 to current X
+    const timeFromXZero = xPosition / xSpeed 
     
-    const yBase = yPosition - (xTimeFromZero * ySpeed) // value of Y when X is zero
+    const yWhenXIsZero = yPosition - (ySpeed * timeFromXZero)
     
-    return { "xPosition": xPosition, "xSpeed": xSpeed, "yPosition": yPosition, "ySpeed": ySpeed, "yBase": yBase }
+    // we will be measuring changes in Y 
+    // per unit of change in X (time will be ignored)!
+    const deltaYPerXUnit = (yPosition - yWhenXIsZero) / (xPosition - 0)
+    
+    return { 
+        "xPosition": xPosition, 
+        "yPosition": yPosition, 
+        "xSpeed": xSpeed, 
+        "ySpeed": ySpeed, 
+        "yWhenXIsZero": yWhenXIsZero,
+        "deltaYPerXUnit": deltaYPerXUnit
+    }
 }
 
 ///////////////////////////////////////////////////////////
@@ -73,32 +87,50 @@ function compareAll() {
     return  count
 }
 
+// we consider A the master and B the
+// follower that "tries" to "reach" A;
+// time is not considered!
 function match(a, b) {
 
-    const aDeltaYPerXUnit = (a.yPosition - a.yBase) / (a.xPosition - 0) // using yBase means xBase is zero
-    const bDeltaYPerXUnit = (b.yPosition - b.yBase) / (b.xPosition - 0) // using yBase means xBase is zero
+    // when x is zero for both, B must close this vertical gap
+    const yGapAtXZero = a.yWhenXIsZero - b.yWhenXIsZero
 
-    const crossedDeltaYPerXUnit = bDeltaYPerXUnit - aDeltaYPerXUnit
+    // B reduces the vertical gap by this amount per unit of X
+    const yGapReductionPerXUnit = b.deltaYPerXUnit - a.deltaYPerXUnit
+
+    if (yGapAtXZero != 0  &&  yGapReductionPerXUnit == 0) { return false }
     
-    const crossedDeltaY = a.yBase - b.yBase
+    // when the gap is positive and the reduction is negative
+    // (or vice versa), the paths will intersect at a negative X
     
-    const crossedDeltaX = crossedDeltaY / crossedDeltaYPerXUnit
+    const deltaXRequiredToCloseTheGap = yGapAtXZero / yGapReductionPerXUnit
     
-    const x = crossedDeltaX - 0 // using yBase means xBase is zero
-  
-    const y = x * aDeltaYPerXUnit + a.yBase
+    const xAtIntersection = 0 + deltaXRequiredToCloseTheGap
     
+    // we only need to calculate Y for one path because we have just
+    // calculated the exact change in X required to make both Y values equal
+    const yAtIntersection = a.yWhenXIsZero + deltaXRequiredToCloseTheGap * a.deltaYPerXUnit
+    
+    const x = xAtIntersection
+    const y = yAtIntersection
+
     if (x < lowerLimit) { return false }
     if (y < lowerLimit) { return false }
 
     if (x > upperLimit) { return false }
     if (y > upperLimit) { return false }
     
+    // checking whether each object will reach the intersection
+    // considering its direction of movement along the Y axis
+    
     if (a.ySpeed > 0  &&  y < a.yPosition) { return false }
     if (a.ySpeed < 0  &&  y > a.yPosition) { return false }
     
     if (b.ySpeed > 0  &&  y < b.yPosition) { return false }
     if (b.ySpeed < 0  &&  y > b.yPosition) { return false }
+    
+    // since the intersection lies on both paths, checking just one axis
+    // is enough to determine whether it is in the future or in the past
 
     return true
 }
